@@ -1,0 +1,458 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Matches the clean, modern look */
+    background-color: #ffffff;
+    color: #1a2b48;
+}
+
+.page-transition-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: #ffffff;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.page-transition-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-100%);
+}
+
+.page-transition-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Container for 'Aside' placement */
+.full-container {
+    width: 94%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*  Header Section  */
+header {
+    background-color: #f8f9fa;
+    padding: 12px 0;
+    border-bottom: 1px solid #ededed;
+}
+
+.logo img {
+    height: 65px;
+    display: block;
+    padding-left: 20px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding-right: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.btn-login {
+    background-color: #26354a;
+    color: #ffffff;
+    padding: 8px 27px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    height: 35px;
+}
+
+/*  Hero/Main Body  */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.hero h1 {
+    font-size: 72px;
+    font-weight: 800;
+    color: #26354a;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+/*  Footer Section  */
+footer {
+    background-color: #f8f9fa;
+    padding: 30px 0;
+    border-top: 1px solid #ededed;
+}
+
+.footer-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-brand img {
+    height: 55px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.brand-name {
+    font-weight: 700;
+    font-size: 18px;
+    color: #26354a;
+}
+
+.brand-sub {
+    font-size: 13px;
+    color: #555;
+    letter-spacing: 0.5px;
+}
+
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #333;
+}
+
+.info-item img {
+    width: 22px;
+}
+
+/*  Responsiveness  */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .full-container { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-wrapper { flex-direction: column; }
+    .footer-info { align-items: center; }
+}
+
+/*  Login Page Specific Styles  */
+
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    gap: 25%; /* adds a nice, responsive breathing space between the text and the card */
+    align-items: center;
+    padding: 50px 0;
+}
+
+/* Left Side Text */
+.brand-heading h1 {
+    font-size: 72px;
+    font-weight: 800;
+    color: #26354a;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    text-align: left;
+}
+
+/* Right Side Card */
+.login-card {
+    background-color: #f9f9f6;
+    padding: 50px 60px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-card h2 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #26354a;
+    margin-bottom: 30px;
+}
+
+/* Button Layout Inside Card */
+.login-options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.btn-login-option {
+    background-color: #26354a;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-login-option:hover {
+    background-color: #1a2536;
+}
+
+/*  Login Page Responsiveness  */
+@media (max-width: 850px) {
+    .login-section {
+        min-height: 110vh;
+        flex-direction: column;
+        justify-content: center;
+        gap: 50px;
+        text-align: center;
+    }
+    
+    .brand-heading h1 {
+        text-align: center;
+        font-size: 50px;
+    }
+
+    .login-card {
+        padding: 40px 30px;
+    }
+}
+
+/*  Customer Login Form Specific Styles  */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left; 
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-size: 14px;
+    color: #26354a;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* The white input boxes */
+.input-group input {
+    padding: 12px 15px;
+    border: none; 
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #ffffff;
+    outline: none;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 0 2px rgba(38, 53, 74, 0.2);
+}
+
+/* Small links below inputs */
+.form-links {
+    text-align: center;
+    font-size: 12px;
+    color: #26354a;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.form-links a {
+    color: #5b7392;
+    text-decoration: none;
+}
+
+.form-links a:hover {
+    text-decoration: underline;
+}
+
+.form-links .create-link {
+    font-weight: 700;
+    color: #26354a;
+}
+
+.btn-submit {
+    background-color: #26354a;
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #1a2536;
+}
+
+/*  Registration  */
+.login-section {
+    padding: 60px 0;
+}
+
+/* Optional: if you want the register card to be slightly wider to accommodate long names */
+.login-card {
+    max-width: 450px; 
+}
+
+.form-links .create-link {
+    font-weight: 700;
+    color: #26354a;
+    text-decoration: none;
+}
+
+.form-links .create-link:hover {
+    text-decoration: underline;
+}
+
+/*  Products View Styles (Based on 1.PNG)  */
+
+.products-section {
+    padding: 40px 0;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.page-title h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #26354a;
+    margin-bottom: 30px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.product-card {
+    background-color: #f9f9f6;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Light Blue Image Placeholder */
+.product-image-placeholder {
+    width: 100%;
+    height: 160px;
+    background-color: #6da9c7;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.product-info h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #26354a;
+    margin-bottom: 4px;
+}
+
+.unit {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #26354a;
+    margin-bottom: 8px;
+}
+
+.stock-status {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.stock-status.out-of-stock {
+    color: #888;
+}
+
+.btn-add-cart {
+    background-color: #26354a;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add-cart:hover {
+    background-color: #1a2536;
+}
+
+/*  Responsiveness for Product View  */
+@media (max-width: 850px) {
+    .products-section {
+        align-items: center;
+    }
+    
+    .page-title h1 {
+        text-align: center;
+    }
+
+    .product-grid {
+        justify-items: center;
+    }
+
+    .product-card {
+        max-width: 320px;
+        width: 100%;
+    }
+}
+
+.input-error  { border-color: red; }
+.field-error  { color: red; font-size: 0.85rem; margin-top: 4px; display: block; }
